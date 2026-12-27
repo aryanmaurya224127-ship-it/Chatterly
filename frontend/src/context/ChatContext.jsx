@@ -24,6 +24,8 @@ export function ChatProvider({ children }) {
   const [messages, setMessages] = useState([]);
   const [onlineUsers, setOnlineUsers] = useState([]);
   const [typingUser, setTypingUser] = useState("");
+  const [hasMore, setHasMore] = useState(false);
+  const [loadingOlder, setLoadingOlder] = useState(false);
 
   useEffect(() => {
     activeChatRef.current = activeChat;
@@ -119,7 +121,7 @@ export function ChatProvider({ children }) {
     socket.on("typing", handleTyping);
     socket.on("stop_typing", handleStopTyping);
 
-    return () => {
+  return () => {
       mounted = false;
 
       socket.off("user_online", handleOnline);
@@ -157,10 +159,10 @@ export function ChatProvider({ children }) {
 
     const fetchMessages = async () => {
       try {
-        const { data } = await api.get(`/messages/${chatId}`);
+        const { data } = await api.get(`/messages/${chatId}?limit=50`);
 
         if (!cancelled) {
-          setMessages(data);
+          setMessages(data); setHasMore(data.length === 50);
         }
       } catch (error) {
         if (!cancelled) {
@@ -178,7 +180,7 @@ export function ChatProvider({ children }) {
   }, [activeChat?._id]);
 
   // Send message
-  const sendMessage = async (content) => {
+  const sendMessage = async (content, replyTo = null, expiryDays = 0, imageData = null) => {
     if (!activeChat) {
       throw new Error("No active chat selected");
     }
@@ -187,7 +189,7 @@ export function ChatProvider({ children }) {
 
     const { data } = await api.post("/messages", {
       content,
-      chatId
+      chatId, replyTo, expiryDays
     });
 
     if (
@@ -213,6 +215,13 @@ export function ChatProvider({ children }) {
     return data;
   };
 
+  const editMessage = async (messageId, content) => { const { data } = await api.patch(`/messages/${messageId}`, { content }); setMessages(prev => prev.map(m => m._id === messageId ? data : m)); };
+  const deleteMessage = async (messageId) => { await api.delete(`/messages/${messageId}`); setMessages(prev => prev.filter(m => m._id !== messageId)); };
+  const reactMessage = async (messageId, emoji) => { const { data } = await api.post(`/messages/${messageId}/reactions`, { emoji }); setMessages(prev => prev.map(m => m._id === messageId ? data : m)); };
+  const pinMessage = async (messageId) => { const { data } = await api.post(`/messages/${messageId}/pin`); setMessages(prev => prev.map(m => m._id === messageId ? { ...m, pinned: data.pinned } : m)); };
+  const searchMessages = async (query) => { if (!activeChat) return []; const { data } = await api.get(`/messages/${activeChat._id}?limit=50&search=${encodeURIComponent(query)}`); return data; };
+  const loadOlder = async () => { if (!activeChat || !messages.length || loadingOlder || !hasMore) return; setLoadingOlder(true); try { const { data } = await api.get(`/messages/${activeChat._id}?limit=50&before=${messages[0]._id}`); setMessages(prev => [...data, ...prev]); setHasMore(data.length === 50); } finally { setLoadingOlder(false); } };
+
   return (
     <ChatContext.Provider
       value={{
@@ -226,7 +235,7 @@ export function ChatProvider({ children }) {
         socket: socketRef,
         onlineUsers,
         typingUser,
-        setTypingUser
+        setTypingUser, editMessage, deleteMessage, reactMessage, pinMessage, searchMessages, loadOlder, hasMore, loadingOlder
       }}
     >
       {children}

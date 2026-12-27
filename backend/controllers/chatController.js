@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import Chat from '../models/Chat.js';
 import User from '../models/User.js';
 
@@ -13,7 +14,8 @@ export async function fetchChats(req, res) {
 export async function accessChat(req, res) {
   try {
     const { userId } = req.body;
-    if (!userId) return res.status(400).json({ message: 'userId is required' });
+    if (!userId || !mongoose.isValidObjectId(userId)) return res.status(400).json({ message: 'Valid userId is required' });
+    if (String(userId) === String(req.user._id)) return res.status(400).json({ message: 'Cannot create a chat with yourself' });
     const existing = await Chat.findOne({ isGroupChat: false, users: { $all: [req.user._id, userId], $size: 2 } });
     if (existing) return res.json(await populateChat(Chat.findById(existing._id)));
     const target = await User.findById(userId);

@@ -30,7 +30,7 @@ export async function login(req, res) {
 
 export async function me(req, res) { res.json({ user: publicUser(req.user) }); }
 export async function searchUsers(req, res) {
-  const q = (req.query.search || '').trim();
+  const q = (req.query.search || '').trim().slice(0,80).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const users = await User.find({ _id: { $ne: req.user._id }, $or: [{ name: { $regex: q, $options: 'i' } }, { email: { $regex: q, $options: 'i' } }] }).select('-password').limit(20);
   res.json(users);
 }
