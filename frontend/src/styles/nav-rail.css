@@ -1,0 +1,483 @@
+
+/* ================================
+   CHATTERLY NAV RAIL
+================================ */
+
+.nav-rail {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #10172b 0%, #0b1222 100%);
+  border-right: 1px solid rgba(123, 145, 205, 0.2);
+  padding: 26px 11px 0;
+  box-sizing: border-box;
+}
+
+/* ================================
+   BRAND HEADER
+================================ */
+
+.rail-brand {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  flex: none;
+  position: relative;
+}
+
+/* C. LOGO */
+
+.rail-brand-icon {
+  width: 55px;
+  min-width: 55px;
+  height: 55px;
+  border-radius: 19px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(145deg, #347dff, #702cff);
+  color: #fff !important;
+
+  font-size: 22px !important;
+  font-weight: 800;
+  letter-spacing: -1px;
+
+  position: relative;
+  box-shadow: 0 10px 28px #4c55ff40;
+  flex-shrink: 0;
+}
+
+/* REMOVE OLD LOGO DOTS */
+
+.rail-brand-icon::before,
+.rail-brand-icon::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* BRAND TEXT */
+
+.rail-brand h1 {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 0 12px;
+  white-space: nowrap;
+  color: #f5f6ff;
+}
+
+/* ================================
+   DESKTOP NAVIGATION
+================================ */
+
+.rail-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.rail-item {
+  height: 62px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 15px;
+  background: transparent;
+  color: #c5cce4;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.rail-item:hover {
+  background: #ffffff0b;
+  color: #fff;
+}
+
+.rail-item.selected {
+  background: linear-gradient(110deg, #263f9a, #263a80);
+  color: #fff;
+  box-shadow: 0 9px 24px #203a9635;
+}
+
+.rail-icon {
+  width: 24px;
+  min-width: 24px;
+  text-align: center;
+  font-size: 23px;
+  color: #c6c9ff;
+}
+
+/* ================================
+   PROFILE BOTTOM
+================================ */
+
+.rail-bottom {
+  margin-top: auto;
+}
+
+.rail-user {
+  height: 102px;
+  margin: 0 -11px;
+  width: calc(100% + 22px);
+  padding: 17px 20px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border: 0;
+  border-top: 1px solid rgba(123, 145, 205, 0.2);
+  background: #0b1324;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rail-user-avatar {
+  width: 51px;
+  height: 51px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #8c5aff, #4c35df);
+  font-size: 24px;
+}
+
+.rail-user-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.rail-user-copy strong {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rail-user-copy small {
+  font-size: 11px;
+  color: #aab5d3;
+}
+
+.rail-user-copy small i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #18d99a;
+}
+
+.rail-chevron {
+  font-size: 20px;
+  color: #b5c1e2;
+}
+
+/* ================================
+   LOGOUT
+================================ */
+
+.rail-logout {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #aab5d3;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.rail-logout:hover {
+  background: #ffffff0b;
+  color: #ff6464;
+}
+
+/* ================================
+   MOBILE THREE DOT BUTTON
+================================ */
+
+.rail-mobile-menu {
+  display: none;
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+  color: white;
+  position: relative;
+  z-index: 10001;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  flex-shrink: 0;
+}
+
+.rail-mobile-menu.active {
+  color: #a78bfa;
+  background: #ffffff12;
+  border-radius: 10px;
+}
+
+/* ================================
+   MOBILE DROPDOWN
+================================ */
+
+.rail-mobile-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 14px;
+  margin-top: 8px;
+  min-width: 200px;
+  max-height: 75vh;
+  overflow-y: auto;
+  padding: 8px;
+  flex-direction: column;
+  gap: 5px;
+  background: #151e35;
+  border: 1px solid rgba(123, 145, 205, 0.3);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  z-index: 10001;
+  box-sizing: border-box;
+}
+
+.rail-mobile-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #c5cce4;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rail-mobile-item:hover {
+  background: #ffffff12;
+  color: white;
+}
+
+.rail-mobile-item.selected {
+  background: linear-gradient(110deg, #263f9a, #263a80);
+  color: white;
+}
+
+.rail-mobile-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.rail-mobile-divider {
+  height: 1px;
+  background: rgba(123, 145, 205, 0.2);
+  margin: 6px 4px;
+}
+
+.rail-mobile-logout {
+  color: #ff7373;
+}
+
+/* ================================
+   SMALL DESKTOP / TABLET
+================================ */
+
+@media (max-width: 1100px) and (min-width: 769px) {
+  .rail-brand h1 {
+    display: none !important;
+  }
+
+  .rail-brand {
+    justify-content: center;
+  }
+
+  .rail-brand-icon {
+    width: 45px;
+    min-width: 45px;
+    height: 45px;
+    border-radius: 15px;
+  }
+}
+
+/* ================================
+   MOBILE RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+  .nav-rail {
+    position: relative !important;
+    overflow: visible !important;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 14px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border-right: none;
+    border-bottom: 1px solid rgba(123, 145, 205, 0.2);
+    z-index: 10000;
+  }
+
+  .rail-brand {
+    height: auto;
+    width: 100%;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    justify-content: flex-start;
+    position: static !important;
+    padding: 0;
+    overflow: visible;
+  }
+
+  /* SHOW BRAND NAME ON MOBILE */
+
+  .rail-brand h1 {
+    display: block !important;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 0 10px;
+    white-space: nowrap;
+    color: #f5f6ff;
+    flex-shrink: 0;
+  }
+
+  .rail-brand-icon {
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+    border-radius: 13px;
+    font-size: 17px !important;
+  }
+
+  .rail-mobile-menu {
+    display: flex !important;
+    position: relative !important;
+    z-index: 10002 !important;
+    pointer-events: auto !important;
+    margin-left: auto !important;
+  }
+
+  .nav-rail .rail-nav {
+    display: none !important;
+  }
+
+  .rail-mobile-dropdown {
+    display: flex;
+    position: absolute !important;
+    top: 100% !important;
+    right: 14px !important;
+    margin-top: 8px !important;
+    z-index: 10001 !important;
+    min-width: 200px !important;
+    max-height: 75vh;
+    overflow-y: auto;
+    background: #151e35 !important;
+    border: 1px solid rgba(123, 145, 205, 0.3) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+    flex-direction: column;
+  }
+
+  .rail-bottom {
+    display: none !important;
+  }
+}
+
+/* ================================
+   DESKTOP: HIDE MOBILE MENU
+================================ */
+
+@media (min-width: 769px) {
+  .rail-mobile-menu {
+    display: none !important;
+  }
+
+  .rail-mobile-dropdown {
+    display: none !important;
+  }
+
+  .rail-nav {
+    display: flex !important;
+  }
+}
+
+/* ================================
+   LIGHT THEME BRAND
+================================ */
+
+html[data-theme="light"] .rail-brand h1 {
+  color: #312e81 !important;
+}
+
+html[data-theme="dark"] .rail-brand h1 {
+  color: #f5f6ff !important;
+}
+
+html[data-theme="light"] .rail-brand-icon {
+  color: white !important;
+}
+
+
+/* ================================
+   USER PROFILE - LIGHT THEME
+================================ */
+
+html[data-theme="light"] .rail-user {
+  background: #f1f5fc !important;
+  color: #252d45 !important;
+  border-top: 1px solid #d8deeb !important;
+}
+
+html[data-theme="light"] .rail-user-copy strong {
+  color: #252d45 !important;
+}
+
+html[data-theme="light"] .rail-user-copy small {
+  color: #64708a !important;
+}
+
+html[data-theme="light"] .rail-user:hover {
+  background: #e5ebf7 !important;
+}
+
+/* ================================
+   USER PROFILE - DARK THEME
+================================ */
+
+html[data-theme="dark"] .rail-user {
+  background: #0b1324 !important;
+  color: #ffffff !important;
+  border-top: 1px solid rgba(123, 145, 205, 0.2) !important;
+}
+
+html[data-theme="dark"] .rail-user-copy strong {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .rail-user-copy small {
+  color: #aab5d3 !important;
+}

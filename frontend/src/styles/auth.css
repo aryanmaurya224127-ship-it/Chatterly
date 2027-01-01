@@ -1,0 +1,29 @@
+/* Chatterly Auth styles */
+.auth-page{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:#0b1120}
+.auth-visual{padding:42px 9%;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 75% 45%,#6476d32b,transparent 50%),linear-gradient(145deg,#121e36,#101326)}
+.visual-copy{max-width:490px}
+.eyebrow{font-size:9px;font-weight:700;letter-spacing:2px;color:#9b9aff}
+.visual-copy h1{font:800 clamp(38px,5vw,66px)/1.12 Manrope;letter-spacing:-2.5px;margin:18px 0}
+.visual-copy p{max-width:350px;color:#929eb7;line-height:1.8;font-size:13px}
+.visual-bottom{color:#77839c;font-size:10px}
+.auth-panel{display:grid;place-items:center;padding:35px}
+.auth-content{width:min(390px,100%)}
+.auth-content h2{font:800 30px Manrope;letter-spacing:-1px;margin:15px 0 8px}
+.auth-content>p{font-size:12px;color:#8a96ae;margin:0 0 28px}
+.auth-form{display:flex;flex-direction:column;gap:17px}
+.auth-form label{display:flex;flex-direction:column;gap:8px;font-size:11px;color:#b7c1d5}
+.auth-form input{font-size:12px;padding:13px}
+.auth-switch{text-align:center;margin-top:24px!important;font-size:11px!important}
+.auth-switch a{color:#a59aff;text-decoration:none;font-weight:700}
+.form-error{color:#ff929e!important;margin:0!important}
+.loading-screen{height:100vh;display:grid;place-content:center;justify-items:center;gap:12px;color:#8e9ab2;font-size:12px}
+.loading-screen p{margin:0}
+.settings-eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #9b9cff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}

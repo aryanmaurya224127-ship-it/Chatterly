@@ -1,0 +1,93 @@
+/* Chatterly Base styles */
+:root{font-family:"DM Sans",sans-serif;color:#e9edf7;background:#090d18;font-synthesis:none;text-rendering:optimizeLegibility;font-weight:400;--muted:#818ba3;--line:rgba(151,166,198,.13);--panel:#101727;--blue:#7795ff;--purple:#9c83ff}
+*{box-sizing:border-box}
+body{margin:0;min-width:320px;min-height:100vh;background:#090d18}
+button,input{font:inherit}
+button{cursor:pointer}
+.app-shell{height:100vh;min-height:560px;display:grid;grid-template-columns:340px 1fr;background:radial-gradient(ellipse at 75% 0%,rgba(76,91,168,.12),transparent 42%),#090d18}
+.brand{display:flex;align-items:center;gap:11px;font:800 21px Manrope,sans-serif;letter-spacing:-.8px}
+.brand-mark{width:35px;height:35px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(140deg,#7795ff,#9d7bff);color:white;font:800 22px Manrope;box-shadow:0 6px 22px #7795ff35}
+.brand-dot{font-size:7px;color:#8f82ff;margin-left:-7px;margin-top:16px}
+.icon-btn{border:0;background:transparent;color:#9ca8c1;font-size:22px;border-radius:8px;padding:4px 8px}
+.icon-btn:hover{background:#ffffff0d;color:white}
+.avatar{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:14px;background:linear-gradient(140deg,#263a61,#51427b);color:#dce4ff;font-weight:700;font-size:15px;text-transform:uppercase}
+.online-dot{width:8px;height:8px;border-radius:50%;background:#4ed6a0;box-shadow:0 0 0 3px #4ed6a01c}
+.send-btn{width:42px;height:42px;border:0;border-radius:12px;background:linear-gradient(135deg,#7795ff,#9b7dff);color:white;font-size:19px}
+.send-btn:disabled{opacity:.4;cursor:not-allowed}
+.encryption-note{font-size:10px;color:#65728c;letter-spacing:.3px}
+.app-shell{grid-template-columns:236px 374px minmax(0,1fr);background:#080d1b;}
+.send-btn{width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,#633dff,#4522db);font-size:22px;}
+.settings-subtitle {
+  max-width: 650px;
+  margin-bottom: 0;
+  color: #929fbd;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.accent-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.accent-picker button,
+.accent-picker input[type="radio"] {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(255, 255, 255, .1);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.accent-picker button:focus,
+.accent-picker button.active,
+.accent-picker button[aria-pressed="true"] {
+  outline: 2px solid #e7eaff;
+  outline-offset: 3px;
+}
+.storage-bar {
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #26334d;
+}
+.storage-bar > span,
+.storage-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #5b83ff, #a05cff);
+}
+.storage-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.storage-stat {
+  padding: 13px;
+  border: 1px solid rgba(136, 153, 194, .12);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .025);
+}
+.storage-stat strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #edf1ff;
+  font: 700 17px Manrope, sans-serif;
+}
+.storage-stat small {
+  color: #8593b1;
+  font-size: 10px;
+}
+.settings-footnote {
+  margin: 17px 0 0;
+  color: #6f7e9e;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.settings-danger-zone {
+  border-color: rgba(255, 113, 133, .2);
+}
+.settings-danger-zone h3 {
+  color: #ff9aa9;
+}

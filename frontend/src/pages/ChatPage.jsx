@@ -24,13 +24,15 @@ export default function ChatPage() {
         isSettings ? 'settings-mode' : ''
       } ${mobileClass}`}
     >
-      <NavRail
-        activeSection={activeSection}
-        onSectionChange={setActiveSection}
-      />
+      {(!activeChat || isSettings) && (
+  <NavRail
+    activeSection={activeSection}
+    onSectionChange={setActiveSection}
+  />
+)}
 
       {isSettings ? (
-        <SettingsPage />
+       <SettingsPage onBack={() => setActiveSection('chats')} />
       ) : (
         <>
           <Sidebar activeSection={activeSection} />

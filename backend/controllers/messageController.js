@@ -11,9 +11,9 @@ export async function getMessages(req, res) {
   const limit=Math.min(Math.max(parseInt(req.query.limit)||50,1),100);
   const filter={chat:chat._id}; if(req.query.before && validId(req.query.before)) filter._id={$lt:req.query.before};
   if(req.query.search?.trim()) filter.content={$regex:req.query.search.trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),$options:'i'};
-  const rows=await populateMessage(Message.find(filter).sort({createdAt:-1}).limit(limit));
   await Message.updateMany({chat:chat._id,sender:{$ne:req.user._id},readBy:{$ne:req.user._id}},{$addToSet:{readBy:req.user._id}});
   await Message.updateMany({chat:chat._id,sender:{$ne:req.user._id},deliveredTo:{$ne:req.user._id}},{$addToSet:{deliveredTo:req.user._id}});
+  const rows=await populateMessage(Message.find(filter).sort({createdAt:-1}).limit(limit));
   res.json(rows.reverse());
  } catch(e){res.status(500).json({message:'Could not load messages'});}
 }
@@ -36,6 +36,7 @@ export async function updateMessage(req,res){
  const {messageId}=req.params; if(!validId(messageId))return res.status(400).json({message:'Invalid message ID'});
  const message=await Message.findOne({_id:messageId,sender:req.user._id});
  if(!message)return res.status(404).json({message:'Message not found or not yours'});
+ if(message.readBy.some(id=>String(id)!==String(req.user._id))) return res.status(403).json({message:'Message cannot be edited after it has been seen'});
  if(!req.body.content?.trim()||req.body.content.length>5000)return res.status(400).json({message:'Content must be 1–5000 characters'});
  message.content=req.body.content.trim();message.edited=true;await message.save();res.json(await populateMessage(Message.findById(message._id)));
 }
